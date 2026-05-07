@@ -1,49 +1,34 @@
-<p align="center"><img width="50%" src="docs/images/ONNX_Runtime_logo_dark.png" /></p>
+# ONNX-Based Deterministic Finite Automaton (DFA) Engine
 
-**ONNX Runtime is a cross-platform inference and training machine-learning accelerator**.
+This repository demonstrates the integration of Formal Languages and Automata Theory with modern machine learning frameworks. It provides a complete pipeline to encode Deterministic Finite Automata (DFA) rules into the Open Neural Network Exchange (ONNX) format and execute them using a high-performance C++ inference engine.
 
-**ONNX Runtime inference** can enable faster customer experiences and lower costs, supporting models from deep learning frameworks such as PyTorch and TensorFlow/Keras as well as classical machine learning libraries such as scikit-learn, LightGBM, XGBoost, etc. ONNX Runtime is compatible with different hardware, drivers, and operating systems, and provides optimal performance by leveraging hardware accelerators where applicable alongside graph optimizations and transforms. [Learn more &rarr;](https://www.onnxruntime.ai/docs/#onnx-runtime-for-inferencing)
+## 🚀 Project Architecture
 
-**ONNX Runtime training** can accelerate the model training time on multi-node NVIDIA GPUs for transformer models with a one-line addition for existing PyTorch training scripts. [Learn more &rarr;](https://www.onnxruntime.ai/docs/#onnx-runtime-for-training)
+The project is divided into two main components:
+1.  **Model Generation (Python):** Defines the states, transitions, and logic of the DFA, compiling them into a standardized `.onnx` computational graph.
+2.  **Inference Engine (C++):** A low-level execution environment utilizing `ONNX Runtime` to load the model, feed input strings, and compute whether the sequence is accepted or rejected by the automaton.
 
-## Get Started & Resources
+## 🛠️ Tech Stack
+* **Language:** C++17, Python 3.x
+* **Frameworks/Libraries:** ONNX Runtime, CMake
+* **Concepts:** State Machines, Graph Execution, Tensor Operations
 
-* **General Information**: [onnxruntime.ai](https://onnxruntime.ai)
+## 📂 Repository Structure
+* `main.cpp`: Core C++ source code for the inference engine.
+* `CMakeLists.txt`: Build configuration for compiling the C++ executable.
+* `PythonApplication2.py`: Script to generate the ONNX graphs.
+* `dfa_model_final.onnx`: Pre-compiled computational graph of the target automaton.
 
-* **Usage documentation and tutorials**: [onnxruntime.ai/docs](https://onnxruntime.ai/docs)
+## ⚙️ Build and Execution
 
-* **YouTube video tutorials**: [youtube.com/@ONNXRuntime](https://www.youtube.com/@ONNXRuntime)
+### Prerequisites
+* CMake (3.14+)
+* C++ Compiler (MSVC, GCC, or Clang)
+* ONNX Runtime C++ API
 
-* [**Upcoming Release Roadmap**](https://onnxruntime.ai/roadmap)
-
-* **Companion sample repositories**:
-  - ONNX Runtime Inferencing: [microsoft/onnxruntime-inference-examples](https://github.com/microsoft/onnxruntime-inference-examples)
-  - ONNX Runtime Training: [microsoft/onnxruntime-training-examples](https://github.com/microsoft/onnxruntime-training-examples)
-
-## Releases
-
-The current release and past releases can be found here: https://github.com/microsoft/onnxruntime/releases.
-
-For details on the upcoming release, including release dates, announcements, features, and guidance on submitting feature requests, please visit the release roadmap: https://onnxruntime.ai/roadmap.
-
-## Data/Telemetry
-
-Windows distributions of this project may collect usage data and send it to Microsoft to help improve our products and services. See the [privacy statement](docs/Privacy.md) for more details.
-
-## Contributions and Feedback
-
-We welcome contributions! Please see the [contribution guidelines](CONTRIBUTING.md).
-
-For feature requests or bug reports, please file a [GitHub Issue](https://github.com/Microsoft/onnxruntime/issues).
-
-For general discussion or questions, please use [GitHub Discussions](https://github.com/microsoft/onnxruntime/discussions).
-
-## Code of Conduct
-
-This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-For more information see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
-or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
+### Building from Source
+```bash
+mkdir build
+cd build
+cmake ..
+cmake --build . --config Release
