@@ -1,0 +1,10 @@
+# Parser only: pip install -e .
+onnx>=1.14
+
+# Tests and comparison script
+pytest
+torch
+onnxscript
+
+# Course version (training on CIFAR-10)
+torchvision

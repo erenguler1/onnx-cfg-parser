@@ -1,0 +1,24 @@
+# Generated models and data
+examples/
+data/
+models/
+course/*.onnx
+*.onnx.data
+*.pth
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Build
+build/
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
